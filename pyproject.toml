@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eva-assistant"
+version = "0.1.0"
+description = "EVA — An intelligent AI assistant and agent inspired by JARVIS"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "EVA Team"},
+]
+keywords = ["ai", "assistant", "agent", "voice", "jarvis"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "SpeechRecognition>=3.10.0",
+    "pyttsx3>=2.90",
+    "pvporcupine>=3.0.0",
+    "pyaudio>=0.2.13",
+    "google-generativeai>=0.5.0",
+    "openai>=1.12.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "rich>=13.7.0",
+    "click>=8.1.0",
+    "python-docx>=1.1.0",
+    "openpyxl>=3.1.0",
+    "python-pptx>=0.6.23",
+    "psutil>=5.9.0",
+    "feedparser>=6.0.0",
+    "pydub>=0.25.1",
+    "prompt_toolkit>=3.0.0",
+]
+
+[project.optional-dependencies]
+nvidia = ["openai>=1.12.0"]
+elevenlabs = ["elevenlabs>=1.0.0"]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+]
+
+[project.scripts]
+eva = "eva.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["eva*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
